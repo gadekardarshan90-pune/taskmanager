@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TaskFlow Pro Design System - Glassmorphism & Gradients */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --surface: 240 10% 8%;
+    --surface-elevated: 240 8% 12%;
+
+    /* Glass effects */
+    --glass-background: 240 10% 8% / 0.4;
+    --glass-border: 0 0% 100% / 0.1;
+    --glass-surface: 240 8% 12% / 0.6;
+
+    /* Brand colors - Purple/Blue gradient theme */
+    --primary: 252 100% 65%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 270 100% 75%;
+
+    --secondary: 240 8% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 270 100% 75%;
+    --accent-foreground: 240 10% 3.9%;
+
+    /* Semantic colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 10% 3.9%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --muted: 240 5% 26%;
+    --muted-foreground: 240 5% 65%;
+
+    /* UI elements */
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 252 100% 65%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(252 100% 65%), hsl(270 100% 75%));
+    --gradient-surface: linear-gradient(135deg, hsl(240 10% 8% / 0.4), hsl(240 8% 12% / 0.6));
+    --gradient-accent: linear-gradient(135deg, hsl(270 100% 75% / 0.2), hsl(252 100% 65% / 0.1));
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px hsl(240 10% 3.9% / 0.3);
+    --shadow-glow: 0 0 40px hsl(252 100% 65% / 0.3);
+    --shadow-subtle: 0 2px 8px hsl(240 10% 3.9% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Glass morphism utility classes */
+@layer utilities {
+  .glass {
+    background: hsl(var(--glass-background));
+    border: 1px solid hsl(var(--glass-border));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-surface {
+    background: hsl(var(--glass-surface));
+    border: 1px solid hsl(var(--glass-border));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-surface {
+    background: var(--gradient-surface);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .shadow-glass {
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+}
